@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Loops Demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-12">
+        <div class="header text-center mb-5">
+          <h1 class="display-5 fw-bold text-primary">JavaScript Loops</h1>
+          <p class="text-muted">Click each button to see different loops in action</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- For Loop -->
+      <div class="col-md-6 col-lg-4">
+        <div class="loop-card">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">For Loop</h5>
+          </div>
+          <div class="card-body">
+            <p class="loop-description">Classic for loop - runs 5 times</p>
+            <pre class="code-block">for(let i=1; i<=5; i++) {
+  console.log(i);
+}</pre>
+            <button class="btn btn-primary w-100" onclick="runForLoop()">Run For Loop</button>
+            <div id="forOutput" class="output-box mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="loop-card">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0">While Loop</h5>
+          </div>
+          <div class="card-body">
+            <p class="loop-description">While loop - runs while condition is true</p>
+            <pre class="code-block">let i = 1;
+while(i <= 5) {
+  console.log(i);
+  i++;
+}</pre>
+            <button class="btn btn-success w-100" onclick="runWhileLoop()">Run While Loop</button>
+            <div id="whileOutput" class="output-box mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="loop-card">
+          <div class="card-header bg-info text-white">
+            <h5 class="mb-0">Do While Loop</h5>
+          </div>
+          <div class="card-body">
+            <p class="loop-description">Do while - runs at least once</p>
+            <pre class="code-block">let i = 1;
+do {
+  console.log(i);
+  i++;
+} while(i <= 5);</pre>
+            <button class="btn btn-info text-white w-100" onclick="runDoWhileLoop()">Run Do While Loop</button>
+            <div id="doWhileOutput" class="output-box mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="loop-card">
+          <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">For In Loop</h5>
+          </div>
+          <div class="card-body">
+            <p class="loop-description">For in - loops through object properties</p>
+            <pre class="code-block">const person = {
+  name: "John",
+  age: 30,
+  city: "NYC"
+};
+for(let key in person) {
+  console.log(key + ": " + person[key]);
+}</pre>
+            <button class="btn btn-warning w-100" onclick="runForInLoop()">Run For In Loop</button>
+            <div id="forInOutput" class="output-box mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="loop-card">
+          <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">For Of Loop</h5>
+          </div>
+          <div class="card-body">
+            <p class="loop-description">For of - loops through array values</p>
+            <pre class="code-block">const fruits = ["Apple", "Banana", "Mango"];
+for(let fruit of fruits) {
+  console.log(fruit);
+}</pre>
+            <button class="btn btn-danger w-100" onclick="runForOfLoop()">Run For Of Loop</button>
+            <div id="forOfOutput" class="output-box mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="loop-card">
+          <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0">For Each Loop</h5>
+          </div>
+          <div class="card-body">
+            <p class="loop-description">ForEach - array method</p>
+            <pre class="code-block">const numbers = [10, 20, 30, 40, 50];
+numbers.forEach((num, index) => {
+  console.log(`Index ${index}: ${num}`);
+});</pre>
+            <button class="btn btn-secondary w-100" onclick="runForEachLoop()">Run For Each Loop</button>
+            <div id="forEachOutput" class="output-box mt-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="info-card">
+          <h4 class="text-primary mb-3">Loop Comparison</h4>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Loop Type</th>
+                  <th>When to Use</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge bg-primary">For</span></td>
+                  <td>When you know how many times to loop</td>
+                  <td><code>for(let i=0; i<10; i++)</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-success">While</span></td>
+                  <td>When you don't know how many times to loop</td>
+                  <td><code>while(condition)</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-info">Do While</span></td>
+                  <td>When you need to run at least once</td>
+                  <td><code>do{ } while(condition)</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-warning">For In</span></td>
+                  <td>Loop through object properties</td>
+                  <td><code>for(let key in object)</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-danger">For Of</span></td>
+                  <td>Loop through array values</td>
+                  <td><code>for(let value of array)</code></td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-secondary">ForEach</span></td>
+                  <td>Array method with callback</td>
+                  <td><code>array.forEach()</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../JavaScript/script.js"></script>
+</body>
+</html>
